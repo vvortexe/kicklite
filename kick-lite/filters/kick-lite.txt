@@ -1,0 +1,74 @@
+! Title: Kick Lite – trackers, ads & telemetry for kick.com
+! Description: Cuts third-party trackers, ad tech, player analytics and Kick's own event telemetry. Keeps login, chat (Pusher), the IVS player, Cloudflare and bot-protection working.
+! Homepage: https://github.com/__OWNER__/kick-lite
+! Expires: 2 days
+! Version: 1.0.0
+!
+! NOTE: The "Payments" section blocks Stripe. Buying subs / Kicks will not work
+! until you remove that section (or add an exception: @@||stripe.com^$domain=kick.com).
+
+! ===== Google analytics / ads =====
+||googletagmanager.com^$domain=kick.com
+||google-analytics.com^$domain=kick.com
+||analytics.google.com^$domain=kick.com
+||doubleclick.net^$domain=kick.com
+||googlesyndication.com^$domain=kick.com
+||googleadservices.com^$domain=kick.com
+||adtrafficquality.google^$domain=kick.com
+||google.com/pagead/$domain=kick.com
+||google.com/ccm/$domain=kick.com
+||google.com/rmkt/$domain=kick.com
+||2mdn.net^$domain=kick.com
+! Video pre-roll ad SDK (IMA). Player plays the stream without it.
+||imasdk.googleapis.com^$domain=kick.com
+
+! ===== Social / ad pixels =====
+||connect.facebook.net^$domain=kick.com
+||facebook.com/tr$domain=kick.com
+||analytics.tiktok.com^$domain=kick.com
+||tiktokw.us^$domain=kick.com
+||quora.com^$domain=kick.com
+||criteo.com^$domain=kick.com
+||criteo.net^$domain=kick.com
+||openx.net^$domain=kick.com
+||openxcdn.net^$domain=kick.com
+||creativecdn.com^$domain=kick.com
+||delivrfy.cloud^$domain=kick.com
+||analytics.yahoo.com^$domain=kick.com
+||id5-sync.com^$domain=kick.com
+||adnxs.com^$domain=kick.com
+||amazon-adsystem.com^$domain=kick.com
+
+! ===== Performance / player analytics (big CPU savers: they hook every video event) =====
+||datadoghq-browser-agent.com^$domain=kick.com
+||browser-intake-datadoghq.com^$domain=kick.com
+||browser-intake-datadoghq.eu^$domain=kick.com
+||browser-intake-us5-datadoghq.com^$domain=kick.com
+||litix.io^$domain=kick.com
+||mux.com^$domain=kick.com
+||datazoom.io^$domain=kick.com
+||kick.com/datazoom/
+! Open Measurement (ad viewability)
+||kick.com/om/
+! Kick's own event ingest
+||on.aws/events$domain=kick.com
+||sentry.io^$domain=kick.com
+
+! ===== Beacons =====
+*$ping,domain=kick.com
+
+! ===== Payments (breaks buying subs / Kicks – remove if you need to pay) =====
+||js.stripe.com^$domain=kick.com
+||m.stripe.com^$domain=kick.com
+||r.stripe.com^$domain=kick.com
+||m.stripe.network^$domain=kick.com
+||stripe.network^$3p,domain=kick.com
+
+! ===== Cosmetic: ad slots =====
+kick.com##[id^="div-gpt-ad"]
+kick.com##iframe[id^="google_ads_iframe"]
+
+! ===== Optional: cookie banner (OneTrust). Uncomment to hide it entirely. =====
+! ||cdn-au.onetrust.com^$domain=kick.com
+! ||cdn.cookielaw.org^$domain=kick.com
+! kick.com###onetrust-consent-sdk
